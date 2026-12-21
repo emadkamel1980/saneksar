@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#24325c"/>
+      <stop offset="1" stop-color="#0a0f22"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d680"/>
+      <stop offset="1" stop-color="#b08034"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="114.5" fill="url(#bg)"/>
+  
+  <g fill="url(#g)">
+    <circle cx="256.0" cy="256.0" r="53.2"/><polygon points="256.0,225.3 358.4,225.3 407.6,200.7 407.6,311.3 358.4,286.7 256.0,286.7"/><circle cx="440.3" cy="256.0" r="27.6"/><circle cx="411.6" cy="206.8" r="22.5"/><circle cx="411.6" cy="305.2" r="22.5"/><polygon points="286.7,256.0 286.7,358.4 311.3,407.6 200.7,407.6 225.3,358.4 225.3,256.0"/><circle cx="256.0" cy="440.3" r="27.6"/><circle cx="305.2" cy="411.6" r="22.5"/><circle cx="206.8" cy="411.6" r="22.5"/><polygon points="256.0,286.7 153.6,286.7 104.4,311.3 104.4,200.7 153.6,225.3 256.0,225.3"/><circle cx="71.7" cy="256.0" r="27.6"/><circle cx="100.4" cy="305.2" r="22.5"/><circle cx="100.4" cy="206.8" r="22.5"/><polygon points="225.3,256.0 225.3,153.6 200.7,104.4 311.3,104.4 286.7,153.6 286.7,256.0"/><circle cx="256.0" cy="71.7" r="27.6"/><circle cx="206.8" cy="100.4" r="22.5"/><circle cx="305.2" cy="100.4" r="22.5"/>
+  </g>
+</svg>
