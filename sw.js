@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const CACHE = "synaxarium-3-b2069f25a4";
+const CACHE = "synaxarium-4-136cc26f43";
 const FILES = [
   "./",
   "css/app.css",
