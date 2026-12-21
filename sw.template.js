@@ -9,7 +9,10 @@ const CACHE = "__CACHE__";
 const FILES = __FILES__;
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  // "reload": every file comes from the site itself, never an older copy kept in the browser's own cache
+  // (which a server without cache headers allows), so the new copy is really the new version.
+  const fresh = FILES.map(f => new Request(f, { cache: "reload" }));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(fresh)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {

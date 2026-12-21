@@ -129,10 +129,21 @@ async function start() {
     await Promise.all([sleep(left), SynaxariumData.ensureIndexAsync()]);
     Splash.close();
     $("reader").focus({ preventScroll: true });
+    setTimeout(warmAboutPicture, 1500);
   } catch (e) {
     $("splashStatus").textContent = "تعذّر تحميل البرنامج: " + (e && e.message ? e.message : e);
     $("splashBar").style.background = "#B3261E";
   }
+}
+
+/** The About picture is a CSS background, which the browser fetches only when the window first opens, so the
+    frame showed empty for a moment; fetching and decoding it beforehand avoids that. */
+let aboutPicture = null;
+function warmAboutPicture() {
+  if (aboutPicture) return;
+  aboutPicture = new Image();
+  aboutPicture.src = "img/about.jpg";
+  aboutPicture.decode().catch(() => {});
 }
 
 function hasSavedSettings() {
@@ -981,6 +992,7 @@ function openSettings() {
   $("settingsButton").setAttribute("aria-expanded", "true");
   positionSettings();
   scrollToSelectedFont();
+  warmAboutPicture();     // «عن البرنامج» is opened from here
 }
 
 function positionSettings() {
