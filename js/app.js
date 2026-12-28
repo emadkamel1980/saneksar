@@ -192,7 +192,8 @@ function openStartDay() {
   const fromLink = dayFromHash();
   if (fromLink) { showDay(fromLink.day, fromLink.section); return; }
   const last = App.settings.startWith === "last" ? SynaxariumData.findDay(App.settings.month, App.settings.day) : null;
-  showDay(last || SynaxariumData.today(), null);
+  App.homeDay = last || SynaxariumData.today();
+  showDay(App.homeDay, null);
 }
 
 function dayFromHash() {
@@ -939,6 +940,9 @@ function applyNumerals(refresh) {
 function updateWindowTitle() {
   const cur = App.current;
   if (!cur) return;
+  // Opened from the site's own address: the page keeps the site's title (the one search engines show) until another day is opened.
+  if (App.homeDay === cur) return;
+  App.homeDay = null;
   // The right-to-left marks keep the parts in order in the tab and the task bar.
   document.title = "\u200F" + "السنكسار - (شهر " + cur.month.name + " - اليوم " + Numerals.n(cur.number) + ")" + "\u200F";
 }

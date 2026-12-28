@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const CACHE = "synaxarium-4-84a60c66ae";
+const CACHE = "synaxarium-4-e248820e5a";
 const FILES = [
   "./",
   "css/app.css",
@@ -21,6 +21,7 @@ const FILES = [
   "img/about.jpg",
   "img/app-store-icon.webp",
   "img/app-store.svg",
+  "img/facebook.svg",
   "img/icon-180.png",
   "img/icon-192.png",
   "img/icon-32.png",
