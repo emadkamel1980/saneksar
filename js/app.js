@@ -157,6 +157,7 @@ function buildUi() {
   setPreviewText();
 
   wireEvents();
+  wireAppStore();
   applyNumerals(false);
   applyDisplaySettings(false);
   applyColors(true);
@@ -546,10 +547,31 @@ function renderEvents() {
     `<button class="event-chip" type="button" data-s="${i}" title="${esc(s.shownHeading)}"><b>${esc(s.numberText)}</b><span>${esc(s.shownHeading)}</span></button>`).join("");
 }
 
+/**
+ * The App Store card (the website only): above the text when the site opens, and below it once another day is opened,
+ * so it never stands between the reader and the next text. Closing it is remembered; its row in the settings stays.
+ */
+function wireAppStore() {
+  const card = $("getApp"), row = $("appStoreLink");
+  if (!card || !row) return;   // the phone apps are built from these files without it
+  const android = /Android/i.test(navigator.userAgent);
+  row.hidden = android;
+  let closed = false;
+  try { closed = localStorage.getItem("getAppClosed") === "1"; } catch (e) { /* private window */ }
+  if (android || closed) { card.remove(); return; }
+  $("closeGetApp").addEventListener("click", () => {
+    card.remove();
+    try { localStorage.setItem("getAppClosed", "1"); } catch (e) { /* private window */ }
+    $("reader").focus({ preventScroll: true });
+  });
+}
+
 function renderDay(keepScrollPosition) {
   const cur = App.current;
   if (!cur) return;
-  const reader = $("reader"), doc = $("doc");
+  const reader = $("reader"), doc = $("doc"), card = $("getApp");
+  if (card && App.firstShown && App.firstShown !== cur) doc.after(card);
+  App.firstShown = App.firstShown || cur;
   const ratio = reader.scrollHeight > 0 ? reader.scrollTop / reader.scrollHeight : 0;
   const size = App.settings.fontSize;
   doc.style.setProperty("--reader-size", size + "px");

@@ -5,7 +5,7 @@
  */
 "use strict";
 
-const CACHE = "synaxarium-4-ed57fb99f0";
+const CACHE = "synaxarium-4-f685300586";
 const FILES = [
   "./",
   "css/app.css",
@@ -19,6 +19,8 @@ const FILES = [
   "fonts/scheherazade-bold.woff2",
   "fonts/scheherazade-regular.woff2",
   "img/about.jpg",
+  "img/app-store-icon.webp",
+  "img/app-store.svg",
   "img/icon-180.png",
   "img/icon-192.png",
   "img/icon-32.png",
